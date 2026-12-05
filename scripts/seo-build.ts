@@ -1,8 +1,8 @@
 /**
  * Post-build SEO step (runs after `vite build`):
  *  - writes dist/<route>/index.html for every page with its own <title>, description,
- *    canonical, Open Graph tags and JSON-LD, plus crawlable heading/text/links inside #root
- *    (React replaces that markup on load, so users see the normal app)
+ *    canonical, Open Graph tags and JSON-LD (body stays the empty #root; Google renders the app,
+ *    and pre-filled #root text flashed unstyled before React loaded)
  *  - writes dist/404.html, dist/sitemap.xml and dist/robots.txt
  * Static hosts (Vercel, Netlify, cPanel/Apache) then serve real HTML for every URL.
  */
@@ -70,16 +70,6 @@ function jsonLd(route: AppRoute, heading: string, url: string) {
     .join('\n    ');
 }
 
-const NAV_LINKS: [string, string][] = [
-  ['Home', '/'],
-  ['About Us', '/about'],
-  ['Services', '/services'],
-  ...SERVICES_LIST.map((s): [string, string] => [s.title, `/services/${s.id}`]),
-  ['Our Works', '/works'],
-  ['Blog', '/blog'],
-  ['Contact', '/contact'],
-];
-
 function render(route: AppRoute, override?: PageMeta): string {
   const m = override ?? metaFor(route);
   const heading = m.title.split(' | ')[0];
@@ -97,14 +87,9 @@ function render(route: AppRoute, override?: PageMeta): string {
     <meta name="twitter:image" content="${m.image}" />
     ${jsonLd(route, heading, m.url)}
     <!--/seo-->`;
-  const body = `<div id="root"><main style="max-width:960px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif">
-      <h1>${esc(heading)}</h1>
-      <p>${esc(m.description)}</p>
-      <nav aria-label="Site"><ul>${NAV_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></nav>
-      <p>${esc(COMPANY_INFO.legalName)} · ${esc(COMPANY_INFO.addressLine1)}, Dubai · <a href="${COMPANY_INFO.phoneHref}">${esc(COMPANY_INFO.phoneDisplay)}</a> · <a href="mailto:${COMPANY_INFO.email}">${esc(COMPANY_INFO.email)}</a></p>
-    </main></div>`;
 
-  const out = template.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head).replace('<div id="root"></div>', body);
+
+  const out = template.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head);
   if (out === template || !out.includes('<!--seo-->')) throw new Error('SEO markers missing from dist/index.html');
   return out;
 }
