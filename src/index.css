@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --faguans-canvas: #F3F3F2;
+    --faguans-surface: #FFFFFF;
+    --faguans-charcoal: #1C1C1E;
+    --faguans-slate: #3D454B;
+    --faguans-obsidian: #141416;
+    --faguans-muted: #525252;
+    --faguans-taupe: #8E8684;
+    --faguans-border: rgba(28, 28, 30, 0.12);
+  }
+
+  html {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--faguans-charcoal);
+    background-color: var(--faguans-canvas);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Architectural button hover sweep & lift */
+.griho-btn-dark {
+  position: relative;
+  overflow: hidden;
+  background-color: #1C1C1E;
+  color: #FFFFFF;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.griho-btn-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #3D454B;
+  transform: translateY(102%);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.griho-btn-dark:hover::before,
+.griho-btn-dark:focus-visible::before {
+  transform: translateY(0);
+}
+
+.griho-btn-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20, 20, 22, 0.24);
+}
+
+.griho-btn-dark:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.griho-btn-light {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  color: #1C1C1E;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.griho-btn-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #F3F3F2;
+  transform: translateY(102%);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.griho-btn-light:hover::before,
+.griho-btn-light:focus-visible::before {
+  transform: translateY(0);
+}
+
+.griho-btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.griho-btn-light:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Vertical slot-roll button text: active label glides up, fresh label enters from below */
+.btn-roll-clip {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.btn-roll-primary {
+  display: inline-block;
+  transform: translate3d(0, 0, 0);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.btn-roll-clone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: inline-block;
+  transform: translate3d(0, 118%, 0);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.griho-btn-dark:hover .btn-roll-primary,
+.griho-btn-dark:focus-visible .btn-roll-primary,
+.griho-btn-light:hover .btn-roll-primary,
+.griho-btn-light:focus-visible .btn-roll-primary,
+.btn-roll-trigger:hover .btn-roll-primary,
+.btn-roll-trigger:focus-visible .btn-roll-primary {
+  transform: translate3d(0, -118%, 0);
+}
+
+.griho-btn-dark:hover .btn-roll-clone,
+.griho-btn-dark:focus-visible .btn-roll-clone,
+.griho-btn-light:hover .btn-roll-clone,
+.griho-btn-light:focus-visible .btn-roll-clone,
+.btn-roll-trigger:hover .btn-roll-clone,
+.btn-roll-trigger:focus-visible .btn-roll-clone {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Synced corner arrow sweep on direct button hover as well as card group hover */
+.btn-arrow-out {
+  transform: translate3d(0, 0, 0);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-arrow-in {
+  transform: translate3d(-110%, 110%, 0);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.griho-btn-dark:hover .btn-arrow-out,
+.griho-btn-dark:focus-visible .btn-arrow-out,
+.griho-btn-light:hover .btn-arrow-out,
+.griho-btn-light:focus-visible .btn-arrow-out,
+.btn-roll-trigger:hover .btn-arrow-out,
+.btn-roll-trigger:focus-visible .btn-arrow-out,
+.group:hover .btn-arrow-out {
+  transform: translate3d(110%, -110%, 0);
+}
+
+.griho-btn-dark:hover .btn-arrow-in,
+.griho-btn-dark:focus-visible .btn-arrow-in,
+.griho-btn-light:hover .btn-arrow-in,
+.griho-btn-light:focus-visible .btn-arrow-in,
+.btn-roll-trigger:hover .btn-arrow-in,
+.btn-roll-trigger:focus-visible .btn-arrow-in,
+.group:hover .btn-arrow-in {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hide scrollbars cleanly for horizontal showcases while preserving scrollability */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cross-browser accessible focus ring */
+:focus-visible {
+  outline: 2px solid #1C1C1E;
+  outline-offset: 2px;
+}
+
+@keyframes griho-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-griho-marquee {
+  animation: griho-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-griho-marquee,
+.group:focus-within .animate-griho-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-griho-marquee {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark text cards — one class flips a white card and the light-theme utilities inside it.
+   Unlayered CSS, so it wins over Tailwind's layered utilities (incl. hover variants). */
+.card-dark {
+  background-color: #1C1C1E;
+  color: #F3F3F2;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.card-dark .text-\[\#1C1C1E\] { color: #F3F3F2; }
+.card-dark .text-\[\#525252\],
+.card-dark .text-\[\#525252\]\/85 { color: rgba(243, 243, 242, 0.68); }
+.card-dark .text-\[\#EAEAEA\] { color: rgba(255, 255, 255, 0.1); }
+.card-dark .fill-\[\#1C1C1E\] { fill: #F3F3F2; }
+.card-dark .bg-\[\#1C1C1E\] { background-color: #F3F3F2; color: #1C1C1E; } /* icon squares */
+.card-dark .bg-\[\#F3F3F2\] { background-color: #2A2B2E; color: #F3F3F2; } /* monograms / chips */
+.card-dark [class*="border-[#1C1C1E]"] { border-color: rgba(255, 255, 255, 0.1); }
+.card-dark [class*="divide-[#1C1C1E]"] > * + * { border-color: rgba(255, 255, 255, 0.1); }
+.card-dark .griho-btn-dark { background-color: #F3F3F2; color: #1C1C1E; }
+.card-dark .griho-btn-dark::before { background-color: #FFFFFF; }
+.card-dark .hover\:bg-\[\#F8F8F7\]:hover,
+.card-dark .active\:bg-\[\#EFEFED\]:active { background-color: #26272A; }

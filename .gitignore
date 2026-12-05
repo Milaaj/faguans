@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local design references + source PDF (not deployed, not committed)
+_reference/
+.aistudio/
