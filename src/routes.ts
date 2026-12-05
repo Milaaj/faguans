@@ -1,7 +1,7 @@
 import { SERVICES_LIST, PROJECTS_LIST } from './data/grihoData';
 
 /** Production origin — used for canonical URLs, Open Graph and the sitemap. */
-export const SITE_URL = 'https://faguans.ae';
+export const SITE_URL = 'https://www.faguans.ae';
 
 export type AppRoute =
   | { view: 'home' }

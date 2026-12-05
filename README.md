@@ -1,6 +1,6 @@
 # faguans
 
-Website for **Faguans Interior Designing & Contracting L.L.C** — https://faguans.ae
+Website for **Faguans Interior Designing & Contracting L.L.C** — https://www.faguans.ae
 
 Vite + React 19 + Tailwind CSS 4 single-page app with real URLs, per-page SEO and a blog powered by the Milaaj CMS.
 

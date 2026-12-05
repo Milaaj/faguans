@@ -27,7 +27,7 @@ export const COMPANY_INFO = {
   phoneDisplay: '+971 58 663 2244',
   phoneHref: 'tel:+971586632244',
   email: 'info@faguans.com',
-  website: 'faguans.ae',
+  website: 'www.faguans.ae',
   whatsappNumber: '971586632244',
   whatsappHref: 'https://wa.me/971586632244?text=' + encodeURIComponent('Hi Faguans, I would like to discuss an interior / fit-out project.'),
   instagramHandle: '@faguanss',
