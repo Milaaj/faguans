@@ -65,7 +65,7 @@ export function ImageHero({
     <header className="relative w-full min-h-[560px] lg:min-h-[760px] flex flex-col overflow-hidden bg-[#141416]">
       <ArchitecturalImage
         src={image}
-        alt=""
+        alt={`${title} by Faguans`}
         loading="eager"
         fetchPriority="high"
         className={`absolute inset-0 ${IMG_FX}`}

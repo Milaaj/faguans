@@ -18,24 +18,24 @@ export function metaFor(route: AppRoute): PageMeta {
 
   switch (route.view) {
     case 'home':
-      return { ...base, title: 'Interior Design & Fit-Out Company in Dubai, Sharjah & Ajman | Faguans',
+      return { ...base, title: 'Interior Design & Fit-Out Company in Dubai | Faguans',
         description: clip(`${COMPANY_INFO.legalName}: bespoke interior design, commercial and residential fit-outs, joinery, flooring, ceiling and MEP works across Dubai, Sharjah and Ajman since 2017.`) };
     case 'about':
-      return { ...base, title: 'About Faguans | Interior Design & Contracting in the UAE Since 2017',
+      return { ...base, title: 'About Faguans | Interior Design Company in Dubai',
         description: clip(`Founded by ${COMPANY_INFO.founderName} in 2017, ${COMPANY_INFO.tradingName} designs and builds residential and commercial interiors across Dubai, Sharjah and Ajman.`) };
     case 'services':
       return { ...base, title: 'Interior Design & Fit-Out Services in Dubai | Faguans',
         description: clip('Interior design and contracting, commercial and residential fit-out, joinery, partitions, flooring, ceilings and MEP works for villas, offices, cafes, salons and retail in the UAE.') };
     case 'service': {
       const s = SERVICES_LIST.find((x) => x.id === route.serviceId)!;
-      return { ...base, image: abs(s.image), title: `${s.title} in Dubai, Sharjah & Ajman | Faguans`, description: clip(s.summary) };
+      return { ...base, image: abs(s.image), title: `${s.title} in Dubai | Faguans`, description: clip(s.summary) };
     }
     case 'works':
-      return { ...base, title: 'Our Works | Commercial & Residential Interior Projects | Faguans',
+      return { ...base, title: 'Interior Fit-Out Projects in Dubai & UAE | Faguans',
         description: clip('Explore Faguans interior fit-out projects across the UAE — offices, restaurants, cafeterias, salons, gyms, villas and apartments.') };
     case 'project': {
       const p = PROJECTS_LIST.find((x) => x.id === route.projectId)!;
-      return { ...base, image: abs(p.image), title: `${p.title} — ${p.subtitle} | Faguans`, description: clip(p.overview) };
+      return { ...base, image: abs(p.image), title: `${p.title} in ${p.location.split(',')[0]} | Faguans`, description: clip(p.overview) };
     }
     case 'blogs':
       return { ...base, title: 'Interior Design & Fit-Out Blog | Faguans',
@@ -45,7 +45,7 @@ export function metaFor(route: AppRoute): PageMeta {
       return { ...base, title: 'Journal | Faguans', description: clip('Ideas and guides on interior design and fit-out from Faguans.') };
     }
     case 'contact':
-      return { ...base, title: 'Contact Faguans | Book an Interior Design Consultation in Dubai',
+      return { ...base, title: 'Contact Faguans | Interior Design Consultation Dubai',
         description: clip(`Call ${COMPANY_INFO.phoneDisplay} or email ${COMPANY_INFO.email} to book a site visit and fit-out quote. Office in ${COMPANY_INFO.addressLine1}, Dubai.`) };
     case 'notFound':
       return { ...base, title: 'Page Not Found | Faguans', description: 'This page does not exist.', noindex: true };

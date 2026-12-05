@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/)[^.]*)",
+      "source": "/blog/:slug",
       "destination": "/index.html"
     }
   ],

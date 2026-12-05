@@ -159,7 +159,7 @@ export function ProjectsSection({ onSelectProject, hideHeader = false }: Project
       <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Centered Header */}
         {!hideHeader && (
-        <SectionHeading eyebrow='Featured Projects' title={"Recent spaces we've designed and built"} intro='A closer look at villas, offices and hospitality interiors delivered by our team in Dubai, Sharjah and Ajman.' />
+        <SectionHeading eyebrow='Featured Projects' title={"Recent interior fit-out projects across the UAE"} intro='A closer look at villas, offices and hospitality interiors delivered by our team in Dubai, Sharjah and Ajman.' />
         )}
 
         {/* Scroll-Based Sticky Card Stack (never wrap in overflow-hidden so position:sticky works) */}

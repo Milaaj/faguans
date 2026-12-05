@@ -8,7 +8,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { COMPANY_INFO, SERVICES_LIST, WORK } from '../src/data/grihoData';
+import { COMPANY_INFO, FAQ_LIST, SERVICES_LIST, WORK } from '../src/data/grihoData';
 import { AppRoute, allRoutes, pathFor, SITE_URL } from '../src/routes';
 import { metaFor, metaForArticle, PageMeta, robotsTxt, sitemapXml } from '../src/seo';
 import { fetchCmsPosts, fetchPosts } from '../src/lib/cms';
@@ -52,8 +52,20 @@ const CRUMB_PARENT: Partial<Record<AppRoute['view'], [string, string]>> = {
   blog: ['Blog', '/blog'],
 };
 
+const FAQ_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_LIST.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+
 function jsonLd(route: AppRoute, heading: string, url: string) {
   const blocks: object[] = [ORG];
+  // The FAQ section is rendered on these pages, so FAQ rich results are eligible
+  if (route.view === 'home' || route.view === 'service') blocks.push(FAQ_LD);
   if (route.view !== 'home' && route.view !== 'notFound') {
     const items = [{ name: 'Home', item: `${SITE_URL}/` }];
     const parent = CRUMB_PARENT[route.view];

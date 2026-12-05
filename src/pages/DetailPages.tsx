@@ -142,7 +142,7 @@ export function ContactEstimatePage({ defaultService, onNavigateHome, onNavigate
             <Reveal variant="mask-up">
               <p className="text-sm sm:text-[15px] font-medium text-[#1C1C1E]">Contact Us</p>
               <h1 className="mt-4 font-display text-[#1C1C1E] font-semibold tracking-[-0.035em] leading-[1.02] text-[clamp(2.6rem,5.6vw,5rem)] text-balance">
-                Let&apos;s talk about your space
+                Contact Our Interior Design Team in Dubai
               </h1>
               <p className="mt-5 text-[15px] sm:text-base text-[#525252] max-w-md">
                 Prefer to talk now? Message us on WhatsApp or call our team directly.
@@ -251,7 +251,7 @@ export function ServiceDetailPage({ service, onNavigateHome, onNavigateContact }
 
   return (
     <PageFade>
-      <ImageHero image={service.image} title={service.title} nav={nav} />
+      <ImageHero image={service.image} title={`${service.title} in Dubai`} nav={nav} />
 
       <section className={`${CONTAINER} py-20 sm:py-24`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">

@@ -84,12 +84,8 @@ export function Hero({ onNavigateHome, onOpenContact, onSelectService }: HeroPro
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-sm sm:text-[15px] font-medium text-white/85 tracking-wide mb-4">
-              Faguans Interior Designing &amp; Contracting L.L.C &middot; Since 2017
-            </p>
-
             <h1 className="font-display text-white font-semibold tracking-[-0.03em] leading-[1.06] text-[clamp(2.5rem,5.4vw,4.75rem)] text-balance">
-              We shape spaces that inspire living
+              Interior Design &amp; Fit-Out Company in Dubai
             </h1>
 
             <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3">

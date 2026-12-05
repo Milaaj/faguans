@@ -40,7 +40,7 @@ export function ServicesPage({ nav, onSelectService }: { nav: NavProps; onSelect
 
   return (
     <PageFade>
-      <PageHeader eyebrow="Our Services" title="Interiors planned, built and finished by one team" nav={nav} />
+      <PageHeader eyebrow="Our Services" title="Interior Design & Fit-Out Services in Dubai" nav={nav} />
 
       <section className={`${CONTAINER} py-20 sm:py-24`}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12">
@@ -136,7 +136,7 @@ export function ServicesPage({ nav, onSelectService }: { nav: NavProps; onSelect
 export function WorksPage({ nav, onSelectProject }: { nav: NavProps; onSelectProject: (id: string) => void }) {
   return (
     <PageFade>
-      <PageHeader eyebrow="Our Works" title="Spaces we've designed and delivered" nav={nav} />
+      <PageHeader eyebrow="Our Works" title="Interior Fit-Out Projects Across the UAE" nav={nav} />
 
       <ProjectsSection hideHeader onSelectProject={(project) => onSelectProject(project.id)} />
       <PortfolioSection />
@@ -167,7 +167,7 @@ export function AboutPage({ nav }: { nav: NavProps }) {
     <PageFade>
       <ImageHero
         image={WORK.livingPanorama}
-        title="Spaces that reflect your vision and lifestyle"
+        title="About Faguans: Interior Design & Contracting Since 2017"
         nav={nav}
         aside={
           <>
@@ -332,7 +332,7 @@ export function BlogsPage({ nav, onSelectArticle }: { nav: NavProps; onSelectArt
   const posts = useBlogPosts();
   return (
     <PageFade>
-      <PageHeader eyebrow="Our Blog" title="Notes on design, materials and fit-out" nav={nav} />
+      <PageHeader eyebrow="Our Blog" title="Interior Design & Fit-Out Blog" nav={nav} />
       <section className={`${CONTAINER} py-20 sm:py-24`}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts

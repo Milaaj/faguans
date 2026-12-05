@@ -26,7 +26,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section id="services" className="w-full py-16 sm:py-24 bg-[#F3F3F2] overflow-hidden">
       <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        <SectionHeading eyebrow='What We Do' title={"Design, fit-out and contracting under one roof"} intro='From concept drawings to joinery, ceilings and MEP, one Faguans team handles every stage for homes and businesses across the UAE.' />
+        <SectionHeading eyebrow='What We Do' title={"Interior design, fit-out and contracting under one roof"} intro='From concept drawings to joinery, ceilings and MEP, one Faguans team handles every stage for homes and businesses across the UAE.' />
 
         {/* Scroll Controls aligned right on desktop */}
         <Reveal delay={0.08} className="mt-8 flex items-center justify-end gap-2">
