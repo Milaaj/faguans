@@ -1,4 +1,5 @@
 import { SERVICES_LIST, PROJECTS_LIST, COMPANY_INFO, WORK, BlogArticle } from './data/grihoData';
+import { findLocation, findSub } from './data/serviceTree';
 import { allRoutes, AppRoute, pathFor, SITE_URL } from './routes';
 
 export interface PageMeta {
@@ -29,6 +30,14 @@ export function metaFor(route: AppRoute): PageMeta {
     case 'service': {
       const s = SERVICES_LIST.find((x) => x.id === route.serviceId)!;
       return { ...base, image: abs(s.image), title: `${s.title} in Dubai | Faguans`, description: clip(s.summary) };
+    }
+    case 'subService': {
+      const s = findSub(route.subId)!;
+      return { ...base, image: abs(s.image), title: `${s.title} in Dubai | Faguans`, description: clip(s.summary) };
+    }
+    case 'location': {
+      const l = findLocation(route.locationId)!;
+      return { ...base, image: abs(l.image), title: `Interior Design & Fit-Out in ${l.name} | Faguans`, description: clip(l.summary) };
     }
     case 'works':
       return { ...base, title: 'Interior Fit-Out Projects in Dubai & UAE | Faguans',

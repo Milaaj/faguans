@@ -1,4 +1,5 @@
 import { SERVICES_LIST, PROJECTS_LIST } from './data/grihoData';
+import { LOCATIONS, SUB_SERVICES, findLocation, findSub } from './data/serviceTree';
 
 /** Production origin — used for canonical URLs, Open Graph and the sitemap. */
 export const SITE_URL = 'https://www.faguans.ae';
@@ -8,6 +9,8 @@ export type AppRoute =
   | { view: 'about' }
   | { view: 'services' }
   | { view: 'service'; serviceId: string }
+  | { view: 'subService'; subId: string }
+  | { view: 'location'; locationId: string }
   | { view: 'works' }
   | { view: 'project'; projectId: string }
   | { view: 'blogs' }
@@ -21,6 +24,8 @@ export function pathFor(route: AppRoute): string {
     case 'about': return '/about';
     case 'services': return '/services';
     case 'service': return `/services/${route.serviceId}`;
+    case 'subService': { const s = findSub(route.subId)!; return `/services/${s.parentId}/${s.id}`; }
+    case 'location': return `/locations/${route.locationId}`;
     case 'works': return '/works';
     case 'project': return `/works/${route.projectId}`;
     case 'blogs': return '/blog';
@@ -46,6 +51,11 @@ export function parsePath(pathname: string): AppRoute {
     if (section === 'works' && PROJECTS_LIST.some((p) => p.id === slug)) return { view: 'project', projectId: slug };
     // Blog slugs come from the CMS at runtime; the post page shows a 404 if the slug doesn't exist
     if (section === 'blog' && /^[\w-]+$/.test(slug)) return { view: 'blog', articleId: slug };
+    if (section === 'locations' && findLocation(slug)) return { view: 'location', locationId: slug };
+  }
+  if (parts.length === 3 && section === 'services') {
+    const sub = findSub(parts[2]);
+    if (sub && sub.parentId === slug) return { view: 'subService', subId: sub.id };
   }
   return { view: 'notFound' };
 }
@@ -66,6 +76,8 @@ export function allRoutes(blogSlugs: string[] = []): AppRoute[] {
     { view: 'about' },
     { view: 'services' },
     ...SERVICES_LIST.map((s) => ({ view: 'service' as const, serviceId: s.id })),
+    ...SUB_SERVICES.map((s) => ({ view: 'subService' as const, subId: s.id })),
+    ...LOCATIONS.map((l) => ({ view: 'location' as const, locationId: l.id })),
     { view: 'works' },
     ...PROJECTS_LIST.map((p) => ({ view: 'project' as const, projectId: p.id })),
     { view: 'blogs' },

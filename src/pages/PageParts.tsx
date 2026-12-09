@@ -49,17 +49,25 @@ export function PageHeader({ eyebrow, title, nav }: { eyebrow: string; title: st
   );
 }
 
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
 /** Full-bleed image hero with navbar overlay and big bottom-left title */
 export function ImageHero({
   image,
   title,
   nav,
   aside,
+  crumbs,
 }: {
   image: string;
   title: string;
   nav: NavProps;
   aside?: React.ReactNode;
+  /** Trail after "Home"; last item is the current page */
+  crumbs?: Crumb[];
 }) {
   return (
     <header className="relative w-full min-h-[560px] lg:min-h-[760px] flex flex-col overflow-hidden bg-[#141416]">
@@ -80,6 +88,22 @@ export function ImageHero({
           className="mt-auto pt-24 flex flex-col lg:flex-row lg:items-end justify-between gap-8"
         >
           <div className="max-w-4xl">
+            {crumbs && (
+              <nav aria-label="Breadcrumb" className="mb-5">
+                <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/80">
+                  {[{ label: 'Home', href: '/' }, ...crumbs].map((c, i) => (
+                    <li key={c.label} className="flex items-center gap-2">
+                      {i > 0 && <span aria-hidden="true">/</span>}
+                      {c.href ? (
+                        <a href={c.href} className="hover:text-white hover:underline">{c.label}</a>
+                      ) : (
+                        <span aria-current="page" className="text-white">{c.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
             <h1 className="font-display text-white font-semibold tracking-[-0.035em] leading-[1.02] text-[clamp(2.6rem,6vw,5.4rem)] text-balance">
               {title}
             </h1>

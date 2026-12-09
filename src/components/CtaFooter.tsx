@@ -5,6 +5,7 @@ import { FaguansLogo, AnimatedCornerArrow, WhatsAppIcon } from './Icons';
 import { ParallaxImage, RollingText } from './MotionPrimitives';
 import { Reveal } from './Reveal';
 import { QuickContact } from './ContactActions';
+import { FOOTER_GROUPS } from '../data/serviceTree';
 
 interface CtaFooterProps {
   onNavigateHome: (scrollTo?: string) => void;
@@ -212,6 +213,24 @@ export function CtaFooter({ onNavigateHome, onOpenContact }: CtaFooterProps) {
                 </ul>
               </div>
             </div>
+          </div>
+
+          {/* Service and area pages: linked from every page (Plan B) */}
+          <div className="mt-12 pt-10 border-t border-[#1C1C1E]/12 grid grid-cols-2 md:grid-cols-4 gap-8">
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h3 className="font-display text-sm font-semibold text-[#1C1C1E] mb-4">{group.title}</h3>
+                <ul className="space-y-3 text-sm text-[#525252]">
+                  {group.links.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} className="hover:text-[#1C1C1E] transition-colors">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
           {/* Bottom Copyright & Social Row */}

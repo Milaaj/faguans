@@ -12,6 +12,7 @@ import { COMPANY_INFO, FAQ_LIST, SERVICES_LIST, WORK } from '../src/data/grihoDa
 import { AppRoute, allRoutes, pathFor, SITE_URL } from '../src/routes';
 import { metaFor, metaForArticle, PageMeta, robotsTxt, sitemapXml } from '../src/seo';
 import { fetchCmsPosts, fetchPosts } from '../src/lib/cms';
+import { findSub, SERVICE_LABELS, SUB_SERVICES } from '../src/data/serviceTree';
 
 const DIST = path.resolve(import.meta.dirname, '../dist');
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
@@ -40,14 +41,15 @@ const ORG = {
   },
   areaServed: ['Dubai', 'Sharjah', 'Ajman'].map((name) => ({ '@type': 'City', name })),
   sameAs: [COMPANY_INFO.instagramUrl],
-  makesOffer: SERVICES_LIST.map((s) => ({
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: s.title, url: `${SITE_URL}/services/${s.id}` },
-  })),
+  makesOffer: [
+    ...SERVICES_LIST.map((s) => ({ name: s.title, url: `${SITE_URL}/services/${s.id}` })),
+    ...SUB_SERVICES.map((s) => ({ name: s.title, url: `${SITE_URL}/services/${s.parentId}/${s.id}` })),
+  ].map((svc) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', ...svc } })),
 };
 
 const CRUMB_PARENT: Partial<Record<AppRoute['view'], [string, string]>> = {
   service: ['Services', '/services'],
+  subService: ['Services', '/services'],
   project: ['Our Works', '/works'],
   blog: ['Blog', '/blog'],
 };
@@ -65,12 +67,18 @@ const FAQ_LD = {
 function jsonLd(route: AppRoute, heading: string, url: string) {
   const blocks: object[] = [ORG];
   // The FAQ section is rendered on these pages, so FAQ rich results are eligible
-  if (route.view === 'home' || route.view === 'service') blocks.push(FAQ_LD);
+  if (route.view === 'home' || route.view === 'service' || route.view === 'subService') blocks.push(FAQ_LD);
   if (route.view !== 'home' && route.view !== 'notFound') {
     const items = [{ name: 'Home', item: `${SITE_URL}/` }];
     const parent = CRUMB_PARENT[route.view];
     if (parent) items.push({ name: parent[0], item: `${SITE_URL}${parent[1]}` });
-    items.push({ name: heading, item: url });
+    if (route.view === 'subService') {
+      const parentId = findSub(route.subId)!.parentId;
+      items.push({ name: SERVICE_LABELS[parentId], item: `${SITE_URL}/services/${parentId}` });
+    }
+    // Same label set as the menu and footer for service pages
+    const label = route.view === 'subService' ? findSub(route.subId)!.label : route.view === 'service' ? SERVICE_LABELS[route.serviceId] : heading;
+    items.push({ name: label, item: url });
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -81,6 +89,24 @@ function jsonLd(route: AppRoute, heading: string, url: string) {
     .map((b) => `<script type="application/ld+json">${JSON.stringify(b).replace(/</g, '\\u003c')}</script>`)
     .join('\n    ');
 }
+
+/**
+ * Menu + footer links as plain <a href> in the served HTML, so crawlers find every page without running JS.
+ * React replaces #root's children on mount; opacity 0 stops the old unstyled-text flash before that.
+ */
+const STATIC_LINKS: [string, string][] = [
+  ['Home', '/'],
+  ['About Us', '/about'],
+  ['Services', '/services'],
+  ...SERVICES_LIST.map((s): [string, string] => [SERVICE_LABELS[s.id], `/services/${s.id}`]),
+  ...SUB_SERVICES.map((s): [string, string] => [s.label, `/services/${s.parentId}/${s.id}`]),
+  ['Sharjah', '/locations/sharjah'],
+  ['Ajman', '/locations/ajman'],
+  ['Our Works', '/works'],
+  ['Blog', '/blog'],
+  ['Contact', '/contact'],
+];
+const STATIC_NAV = `<div id="root"><nav aria-label="Site" style="opacity:0"><ul>${STATIC_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></nav></div>`;
 
 function render(route: AppRoute, override?: PageMeta): string {
   const m = override ?? metaFor(route);
@@ -101,8 +127,8 @@ function render(route: AppRoute, override?: PageMeta): string {
     <!--/seo-->`;
 
 
-  const out = template.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head);
-  if (out === template || !out.includes('<!--seo-->')) throw new Error('SEO markers missing from dist/index.html');
+  const out = template.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head).replace('<div id="root"></div>', STATIC_NAV);
+  if (out === template || !out.includes('<!--seo-->') || !out.includes(STATIC_NAV)) throw new Error('SEO markers or #root missing from dist/index.html');
   return out;
 }
 

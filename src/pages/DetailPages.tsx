@@ -24,7 +24,18 @@ import { LexicalContent } from '../components/LexicalContent';
 import { useBlogPost, useBlogPosts } from '../lib/useBlogPosts';
 import { applyMeta, metaForArticle } from '../seo';
 import {
+  childrenOf,
+  LocationItem,
+  locationProjects,
+  parentService,
+  PROPERTY_TYPES,
+  SERVICE_LABELS,
+  SubService,
+  subPath,
+} from '../data/serviceTree';
+import {
   ClientStrip,
+  Crumb,
   CONTAINER,
   HOVER_ZOOM,
   IMG_FX,
@@ -247,23 +258,167 @@ interface ServiceDetailPageProps extends NavProps {
 }
 
 export function ServiceDetailPage({ service, onNavigateHome, onNavigateContact }: ServiceDetailPageProps) {
-  const nav = { onNavigateHome, onNavigateContact };
+  const children = childrenOf(service.id);
+  return (
+    <ServiceLayout
+      nav={{ onNavigateHome, onNavigateContact }}
+      image={service.image}
+      heading={`${service.title} in Dubai`}
+      crumbs={[{ label: 'Services', href: '/services' }, { label: SERVICE_LABELS[service.id] }]}
+      summary={service.summary}
+      body={[
+        `Every ${service.shortLabel.toLowerCase()} project is led by our in-house designers and site team, from first survey to final handover, so design intent, materials and MEP coordination stay aligned across Dubai, Sharjah and Ajman.`,
+      ]}
+      deliverables={service.deliverables}
+      timeline={service.timeline}
+      budget={service.startingBudget}
+      quoteService={service.title}
+      related={
+        children.length > 0 && (
+          <ServiceCards
+            eyebrow={SERVICE_LABELS[service.id]}
+            title={`${SERVICE_LABELS[service.id]} services`}
+            items={children.map((c) => ({ label: c.label, href: subPath(c), image: c.image, text: c.summary }))}
+          />
+        )
+      }
+    />
+  );
+}
 
+export function SubServiceDetailPage({ sub, nav }: { sub: SubService; nav: NavProps }) {
+  const parent = parentService(sub);
+  const siblings = childrenOf(sub.parentId).filter((c) => c.id !== sub.id);
+  return (
+    <ServiceLayout
+      nav={nav}
+      image={sub.image}
+      heading={`${sub.title} in Dubai`}
+      crumbs={[
+        { label: 'Services', href: '/services' },
+        { label: SERVICE_LABELS[parent.id], href: `/services/${parent.id}` },
+        { label: sub.label },
+      ]}
+      summary={sub.summary}
+      body={sub.body}
+      deliverables={sub.deliverables}
+      quoteService={parent.title}
+      related={
+        <ServiceCards
+          eyebrow={`More ${SERVICE_LABELS[parent.id]}`}
+          title={`Related ${SERVICE_LABELS[parent.id].toLowerCase()} services`}
+          items={[
+            ...siblings.map((c) => ({ label: c.label, href: subPath(c), image: c.image, text: c.summary })),
+            { label: SERVICE_LABELS[parent.id], href: `/services/${parent.id}`, image: parent.image, text: parent.summary },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+export function LocationPage({ location, nav }: { location: LocationItem; nav: NavProps }) {
+  const projects = locationProjects(location);
+  return (
+    <ServiceLayout
+      nav={nav}
+      image={location.image}
+      heading={`Interior Design & Fit-Out in ${location.name}`}
+      crumbs={[{ label: location.name }]}
+      summary={location.summary}
+      body={location.body}
+      deliverables={SERVICES_LIST.map((s) => s.title)}
+      deliverablesHeading={`Services in ${location.name}`}
+      quoteService=""
+      related={
+        <>
+          <ServiceCards
+            eyebrow={`Fit-out in ${location.name}`}
+            title={`Spaces we fit out in ${location.name}`}
+            items={PROPERTY_TYPES.map((c) => ({ label: c.label, href: subPath(c), image: c.image, text: c.summary }))}
+          />
+          {projects.length > 0 && (
+            <ServiceCards
+              eyebrow="Our Works"
+              title={`Projects in ${location.name}`}
+              items={projects.map((p) => ({ label: p.title, href: `/works/${p.id}`, image: p.image, text: p.overview }))}
+            />
+          )}
+        </>
+      }
+      faq={false}
+    />
+  );
+}
+
+/** Card grid linking related pages, keyword label as anchor text */
+function ServiceCards({ eyebrow, title, items }: { eyebrow: string; title: string; items: { label: string; href: string; image: string; text: string }[] }) {
+  return (
+    <section className={`${CONTAINER} pb-20 sm:pb-24`}>
+      <SectionHeading eyebrow={eyebrow} title={title} />
+      <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {items.map((item, i) => (
+          <Reveal key={item.href} variant="curtain" delay={0.05 * (i % 3)}>
+            <a href={item.href} className="group block">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#18181A]">
+                <ArchitecturalImage src={item.image} alt={item.label} className={`${IMG_FX} ${HOVER_ZOOM}`} />
+              </div>
+              <h3 className="mt-4 font-display text-lg sm:text-xl font-semibold text-[#1C1C1E] tracking-[-0.02em] group-hover:underline">
+                {item.label}
+              </h3>
+              <p className="mt-1.5 text-sm sm:text-[15px] text-[#525252] leading-relaxed line-clamp-2">{item.text}</p>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+interface ServiceLayoutProps {
+  nav: NavProps;
+  image: string;
+  heading: string;
+  crumbs: Crumb[];
+  summary: string;
+  body: string[];
+  deliverables: string[];
+  deliverablesHeading?: string;
+  timeline?: string;
+  budget?: string;
+  /** Pre-selected service on the contact form ('' = none) */
+  quoteService: string;
+  related?: React.ReactNode;
+  faq?: boolean;
+}
+
+function ServiceLayout({ nav, image, heading, crumbs, summary, body, deliverables, deliverablesHeading = "What's included", timeline, budget, quoteService, related, faq = true }: ServiceLayoutProps) {
   return (
     <PageFade>
-      <ImageHero image={service.image} title={`${service.title} in Dubai`} nav={nav} />
+      <ImageHero image={image} title={heading} nav={nav} crumbs={crumbs} />
 
       <section className={`${CONTAINER} py-20 sm:py-24`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <aside className="lg:col-span-4 lg:sticky lg:top-8 bg-[#1C1C1E] text-white p-7 sm:p-9 max-w-md">
-            <p className="text-sm text-white/75">Typical Timeline</p>
-            <p className="mt-2 font-display text-[clamp(2.2rem,4vw,3.2rem)] font-semibold tracking-[-0.03em] leading-none tabular-nums">
-              {service.timeline}
-            </p>
-            <p className="mt-2 text-sm text-white/75">{service.startingBudget}</p>
+            {timeline ? (
+              <>
+                <p className="text-sm text-white/75">Typical Timeline</p>
+                <p className="mt-2 font-display text-[clamp(2.2rem,4vw,3.2rem)] font-semibold tracking-[-0.03em] leading-none tabular-nums">
+                  {timeline}
+                </p>
+                <p className="mt-2 text-sm text-white/75">{budget}</p>
+              </>
+            ) : (
+              <>
+                <p className="text-sm text-white/75">Site visit &amp; quote</p>
+                <p className="mt-2 font-display text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] leading-tight">
+                  Dubai, Sharjah &amp; Ajman
+                </p>
+              </>
+            )}
             <button
               type="button"
-              onClick={() => onNavigateContact(service.title)}
+              onClick={() => nav.onNavigateContact(quoteService || undefined)}
               className="group griho-btn-light mt-8 w-full inline-flex items-center justify-center gap-3 px-6 py-4 text-sm font-medium cursor-pointer min-h-[48px]"
             >
               <RollingText text="Request a Quote" />
@@ -275,18 +430,18 @@ export function ServiceDetailPage({ service, onNavigateHome, onNavigateContact }
           <div className="lg:col-span-7 lg:col-start-6">
             <Reveal variant="mask-up">
               <h2 className="font-display text-[#1C1C1E] font-semibold tracking-[-0.03em] leading-[1.15] text-[clamp(1.7rem,3vw,2.6rem)] text-balance">
-                {service.summary}
+                {summary}
               </h2>
             </Reveal>
-            <p className="mt-6 text-[15px] sm:text-base text-[#525252] leading-relaxed">
-              Every {service.shortLabel.toLowerCase()} project is led by our in-house designers and site team, from first
-              survey to final handover, so design intent, materials and MEP coordination stay aligned across Dubai,
-              Sharjah and Ajman.
-            </p>
+            {body.map((para) => (
+              <p key={para} className="mt-6 text-[15px] sm:text-base text-[#525252] leading-relaxed">
+                {para}
+              </p>
+            ))}
 
-            <h3 className="mt-12 font-display text-xl font-semibold text-[#1C1C1E]">What&apos;s included</h3>
+            <h3 className="mt-12 font-display text-xl font-semibold text-[#1C1C1E]">{deliverablesHeading}</h3>
             <div className="mt-5">
-              <Checklist items={service.deliverables} />
+              <Checklist items={deliverables} />
             </div>
 
             <h3 className="mt-12 font-display text-xl font-semibold text-[#1C1C1E]">Why clients choose us</h3>
@@ -302,9 +457,11 @@ export function ServiceDetailPage({ service, onNavigateHome, onNavigateContact }
         </div>
       </section>
 
+      {related}
+
       <ProcessScroller />
 
-      <FaqSection onOpenContact={onNavigateContact} />
+      {faq && <FaqSection onOpenContact={nav.onNavigateContact} />}
     </PageFade>
   );
 }

@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { SERVICES_LIST } from '../data/grihoData';
+import { childrenOf, MENU_GROUPS, SERVICE_LABELS, subPath } from '../data/serviceTree';
 import { FaguansLogo, AnimatedCornerArrow, CornerArrow } from './Icons';
 import { RollingText } from './MotionPrimitives';
 
@@ -18,6 +18,17 @@ const LINKS = [
   { label: 'Our Works', href: '/works' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
+];
+
+/** Plan B grouped menu: clickable parent headings with their child pages */
+const MENU = MENU_GROUPS.map((id) => ({
+  label: SERVICE_LABELS[id],
+  href: `/services/${id}`,
+  children: childrenOf(id).map((c) => ({ label: c.label, href: subPath(c) })),
+}));
+const MENU_FOOT = [
+  { label: SERVICE_LABELS['interior-design-contracting'], href: '/services/interior-design-contracting' },
+  { label: 'View all services', href: '/services' },
 ];
 
 const isActive = (href: string) => {
@@ -113,7 +124,7 @@ function NavBar() {
               <div
                 key={link.href}
                 ref={servicesRef}
-                className="relative flex items-center gap-1"
+                className="flex items-center gap-1"
                 onMouseEnter={() => setServicesOpen(true)}
                 onMouseLeave={() => setServicesOpen(false)}
               >
@@ -139,27 +150,41 @@ function NavBar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[340px] z-50"
+                      className="absolute left-0 right-0 top-full pt-3 z-50"
                     >
-                      <ul className="bg-white border border-[#1C1C1E]/10 shadow-[0_18px_48px_rgba(20,20,22,0.16)] p-2">
-                        {SERVICES_LIST.map((s) => (
-                          <li key={s.id}>
-                            <a
-                              href={`/services/${s.id}`}
-                              onClick={closeMenus}
-                              className="flex items-center justify-between gap-3 px-3.5 py-3 text-sm font-medium text-[#1C1C1E] hover:bg-[#1C1C1E] hover:text-white transition-colors duration-150"
-                            >
-                              {s.title}
-                              <CornerArrow className="w-3.5 h-3.5 opacity-50 shrink-0" />
+                      <div className="bg-white border border-[#1C1C1E]/10 shadow-[0_18px_48px_rgba(20,20,22,0.16)] p-6 xl:p-8">
+                        <div className="grid grid-cols-4 gap-6 xl:gap-10">
+                          {MENU.map((group) => (
+                            <div key={group.href}>
+                              <a
+                                href={group.href}
+                                onClick={closeMenus}
+                                className="flex items-center gap-2 pb-3 mb-2 border-b border-[#1C1C1E]/12 font-display text-[15px] font-semibold text-[#1C1C1E] hover:underline"
+                              >
+                                {group.label}
+                                <CornerArrow className="w-3 h-3 opacity-50 shrink-0" />
+                              </a>
+                              <ul>
+                                {group.children.map((c) => (
+                                  <li key={c.href}>
+                                    <a href={c.href} onClick={closeMenus} className="block py-2 text-sm font-normal text-[#525252] hover:text-[#1C1C1E] hover:underline">
+                                      {c.label}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="mt-6 pt-4 border-t border-[#1C1C1E]/12 flex flex-wrap items-center justify-between gap-4">
+                          {MENU_FOOT.map((l) => (
+                            <a key={l.href} href={l.href} onClick={closeMenus} className="inline-flex items-center gap-2 text-sm font-semibold text-[#1C1C1E] hover:underline">
+                              {l.label}
+                              <CornerArrow className="w-3 h-3 opacity-50 shrink-0" />
                             </a>
-                          </li>
-                        ))}
-                        <li className="mt-1 pt-1 border-t border-[#1C1C1E]/10">
-                          <a href="/services" onClick={closeMenus} className="block px-3.5 py-3 text-sm font-semibold text-[#1C1C1E] hover:underline">
-                            All Services
-                          </a>
-                        </li>
-                      </ul>
+                          ))}
+                        </div>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -201,7 +226,7 @@ function NavBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden mt-3 bg-white px-6 py-7 sm:px-8 sm:py-8 shadow-[0_20px_50px_rgba(0,0,0,0.22)]"
+            className="lg:hidden mt-3 bg-white px-6 py-7 sm:px-8 sm:py-8 shadow-[0_20px_50px_rgba(0,0,0,0.22)] max-h-[calc(100dvh-7rem)] overflow-y-auto"
           >
             <ul className="flex flex-col">
               {LINKS.map((link) => (
@@ -223,20 +248,31 @@ function NavBar() {
                         </button>
                       </div>
                       <div className={`grid transition-[grid-template-rows,opacity] duration-300 ${mobileServicesOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                        <ul className="overflow-hidden flex flex-col gap-1.5">
-                          {SERVICES_LIST.map((s) => (
-                            <li key={s.id}>
-                              <a
-                                href={`/services/${s.id}`}
-                                onClick={closeMenus}
-                                className="px-3 py-2.5 text-sm font-medium text-[#1C1C1E] bg-[#F8F8F7] hover:bg-[#1C1C1E] hover:text-white transition-colors flex items-center justify-between"
-                              >
-                                {s.title}
+                        <div className="overflow-hidden">
+                          {MENU.map((group) => (
+                            <div key={group.href} className="pt-2 pb-1">
+                              <a href={group.href} onClick={closeMenus} className="px-3 py-2.5 min-h-[44px] text-sm font-semibold text-[#1C1C1E] bg-[#F8F8F7] hover:bg-[#1C1C1E] hover:text-white transition-colors flex items-center justify-between">
+                                {group.label}
                                 <CornerArrow className="w-3 h-3 opacity-50 shrink-0" />
                               </a>
-                            </li>
+                              <ul className="pl-3">
+                                {group.children.map((c) => (
+                                  <li key={c.href}>
+                                    <a href={c.href} onClick={closeMenus} className="px-3 py-2 min-h-[40px] text-sm text-[#525252] hover:text-[#1C1C1E] flex items-center">
+                                      {c.label}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
                           ))}
-                        </ul>
+                          {MENU_FOOT.map((l) => (
+                            <a key={l.href} href={l.href} onClick={closeMenus} className="mt-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold text-[#1C1C1E] bg-[#F8F8F7] hover:bg-[#1C1C1E] hover:text-white transition-colors flex items-center justify-between">
+                              {l.label}
+                              <CornerArrow className="w-3 h-3 opacity-50 shrink-0" />
+                            </a>
+                          ))}
+                        </div>
                       </div>
                     </>
                   ) : (

@@ -20,7 +20,11 @@ import {
   ServiceDetailPage,
   ProjectDetailPage,
   BlogDetailPage,
+  SubServiceDetailPage,
+  LocationPage,
 } from './pages/DetailPages';
+import { findLocation, findSub } from './data/serviceTree';
+import { PropertyTypesSection } from './components/PropertyTypesSection';
 import { AboutPage, ServicesPage, WorksPage, BlogsPage, NotFoundPage } from './pages/ListPages';
 
 /** Scroll to a home-page section ("#faq") or the top after a route change */
@@ -111,6 +115,7 @@ export default function App() {
               <ServicesSection
                 onSelectService={(service) => navigateService(service.id)}
               />
+              <PropertyTypesSection />
               <StrategySection />
               <ProjectsSection
                 onSelectProject={(project) => navigateProject(project.id)}
@@ -146,6 +151,14 @@ export default function App() {
               onNavigateContact={navigateContact}
               onSelectService={navigateService}
             />
+          )}
+
+          {route.view === 'subService' && findSub(route.subId) && (
+            <SubServiceDetailPage key={route.subId} sub={findSub(route.subId)!} nav={nav} />
+          )}
+
+          {route.view === 'location' && findLocation(route.locationId) && (
+            <LocationPage key={route.locationId} location={findLocation(route.locationId)!} nav={nav} />
           )}
 
           {activeProject && (
