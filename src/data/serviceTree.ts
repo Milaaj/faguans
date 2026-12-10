@@ -2,7 +2,10 @@
  * Services menu restructure (Plan B, Dec 2026): 4 parent services get child pages,
  * plus 2 location pages. One label set feeds the desktop menu, mobile menu, footer and breadcrumbs.
  */
-import { IMAGES, PROJECTS_LIST, SERVICES_LIST, ServiceItem, WORK } from './grihoData';
+import { PROJECTS_LIST, SERVICES_LIST, ServiceItem } from './grihoData';
+
+/** Pexels stock photos (free licence), polished with Codex — Dec 2026 */
+const STOCK = (name: string) => `/assets/stock/${name}.jpg`;
 
 export interface SubService {
   id: string;
@@ -24,7 +27,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'residential-fit-out',
     label: 'Villa Renovation',
     title: 'Villa Renovation',
-    image: WORK.villaLiving,
+    image: STOCK('villa-renovation'),
     summary:
       'Full and partial villa renovations: re-planned layouts, new kitchens and bathrooms, ceilings, flooring, joinery and MEP upgrades, delivered by one Faguans team.',
     body: [
@@ -44,7 +47,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'residential-fit-out',
     label: 'Apartment Renovation',
     title: 'Apartment Renovation',
-    image: WORK.resLivingTeal,
+    image: STOCK('apartment-renovation'),
     summary:
       'Apartment renovations planned around building rules and tight spaces: kitchens, bathrooms, flooring, ceilings, built-in storage and lighting.',
     body: [
@@ -66,7 +69,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'commercial-fit-out',
     label: 'Office Fit-Out',
     title: 'Office Fit-Out',
-    image: WORK.office,
+    image: STOCK('office-fit-out'),
     summary:
       'Office fit-outs from bare shell or existing space: workstations, private cabins, meeting rooms, reception, partitions, ceilings, flooring and MEP.',
     body: [
@@ -86,7 +89,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'commercial-fit-out',
     label: 'Restaurant & Café Fit-Out',
     title: 'Restaurant & Café Fit-Out',
-    image: WORK.restaurant,
+    image: STOCK('restaurant-cafe-fit-out'),
     summary:
       'Restaurant, café and cafeteria fit-outs: dining areas, service counters, booths, kitchen MEP coordination, ceilings, lighting and signage.',
     body: [
@@ -106,7 +109,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'commercial-fit-out',
     label: 'Salon Fit-Out',
     title: 'Salon Fit-Out',
-    image: WORK.salon,
+    image: STOCK('salon-fit-out'),
     summary:
       'Beauty salon and spa fit-outs: styling stations, wash areas, treatment rooms, reception, lighting, plumbing and finishes that are easy to clean.',
     body: [
@@ -126,7 +129,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'commercial-fit-out',
     label: 'Retail & Shop Fit-Out',
     title: 'Retail & Shop Fit-Out',
-    image: WORK.retailGlass,
+    image: STOCK('retail-shop-fit-out'),
     summary:
       'Retail and shop fit-outs, including mobile and jewellery stores: display shelving, counters, lighting, ceilings, flooring and signage.',
     body: [
@@ -148,7 +151,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'joinery-partitions',
     label: 'Joinery',
     title: 'Joinery Works',
-    image: WORK.resBedroomPanel,
+    image: STOCK('joinery'),
     summary:
       'Custom joinery for homes and businesses: kitchens, wardrobes, wall panelling, doors, reception desks, counters, booths and display units.',
     body: [
@@ -168,7 +171,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'joinery-partitions',
     label: 'Partitions',
     title: 'Partition Works',
-    image: WORK.officeWorkstations,
+    image: STOCK('partitions'),
     summary:
       'Glass and gypsum partitions for offices, shops and homes: cabins, meeting rooms, room dividers and acoustic walls.',
     body: [
@@ -190,7 +193,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'flooring-ceiling-mep',
     label: 'False Ceilings',
     title: 'False Ceiling Works',
-    image: WORK.livingPanorama,
+    image: STOCK('false-ceilings'),
     summary:
       'Gypsum false ceilings for homes and commercial spaces: cove lighting, recessed lights, bulkheads and AC access, finished and painted.',
     body: [
@@ -210,7 +213,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'flooring-ceiling-mep',
     label: 'Flooring',
     title: 'Flooring Works',
-    image: WORK.resDiningMarble,
+    image: STOCK('flooring'),
     summary:
       'Flooring supply and installation: marble, porcelain tile, wood and vinyl for villas, apartments, offices and shops.',
     body: [
@@ -230,7 +233,7 @@ export const SUB_SERVICES: SubService[] = [
     parentId: 'flooring-ceiling-mep',
     label: 'MEP Works',
     title: 'MEP Works',
-    image: WORK.kitchenMarble,
+    image: STOCK('mep-works'),
     summary:
       'Mechanical, electrical and plumbing works for fit-outs and renovations: AC ducting, power and lighting, plumbing and drainage.',
     body: [
@@ -301,7 +304,7 @@ export const LOCATIONS: LocationItem[] = [
   {
     id: 'sharjah',
     name: 'Sharjah',
-    image: IMAGES.bathroomMonolith,
+    image: STOCK('sharjah'),
     summary:
       'Interior design, fit-out and renovation for homes and businesses in Sharjah: villas, apartments, offices, shops, restaurants and salons.',
     body: [
@@ -313,7 +316,7 @@ export const LOCATIONS: LocationItem[] = [
   {
     id: 'ajman',
     name: 'Ajman',
-    image: WORK.mobileStore,
+    image: STOCK('ajman'),
     summary:
       'Interior design, fit-out and renovation for homes and businesses in Ajman: shops, restaurants, offices, salons, villas and apartments.',
     body: [
