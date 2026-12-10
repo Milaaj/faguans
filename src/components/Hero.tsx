@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { HERO_SERVICE_TAGS, IMAGES } from '../data/grihoData';
+import { HERO_SERVICE_TAGS } from '../data/grihoData';
 import { ArchitecturalImage } from './ArchitecturalImage';
 import { AnimatedCornerArrow } from './Icons';
 import { RollingText } from './MotionPrimitives';
@@ -55,8 +55,8 @@ export function Hero({ onNavigateHome, onOpenContact, onSelectService }: HeroPro
         className="absolute inset-0 w-full h-full will-change-transform pointer-events-none"
       >
         <ArchitecturalImage
-          src={IMAGES.heroLiving}
-          alt="Bespoke UAE architectural living room and interior contracting finish by Faguans"
+          src="/assets/stock/home-hero.jpg"
+          alt="Luxury sea-view living room interior in Dubai by Faguans"
           loading="eager"
           fetchPriority="high"
           className="w-full h-full object-cover object-center grayscale-[20%] contrast-[1.04]"
